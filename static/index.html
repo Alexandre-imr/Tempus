@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempus | Otimizador de Agenda Inteligente</title>
+    <meta name="description" content="Analise sua rotina diária, identifique conflitos de horários, previna o burnout e otimize seu tempo com a ajuda de inteligência artificial.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="url(#logoGrad)" stroke-width="2.5"/>
+                        <path d="M12 6V12H16" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#a855f7"/>
+                                <stop offset="1" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </span>
+                <div class="logo-text">
+                    <h1 id="main-title">TEMPUS</h1>
+                    <p class="subtitle">Otimizador de Rotina Inteligente</p>
+                </div>
+            </div>
+            <div class="status-badge" id="system-status">
+                <span class="status-dot"></span>
+                <span>Microserviço Ativo</span>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="app-grid">
+            
+            <!-- LEFT PANEL: Configuration and Tasks -->
+            <section class="panel panel-left" aria-labelledby="section-config-title">
+                <h2 id="section-config-title" class="sr-only">Configurações e Tarefas</h2>
+                
+                <!-- USER INFO CARD -->
+                <div class="card glass-card info-card">
+                    <h3>Identificação & Data</h3>
+                    <div class="input-group">
+                        <label for="input-user">Seu Nome</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="input-user" value="Alexandre" placeholder="Ex: Alexandre" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="input-date">Data da Agenda</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📅</span>
+                            <input type="date" id="input-date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK LOAD MOCK DATA -->
+                <div class="card glass-card mock-card">
+                    <h3>Carregar Cenários de Teste</h3>
+                    <p class="card-desc">Clique para carregar rotinas pré-configuradas e testar o microserviço.</p>
+                    <div class="mock-buttons">
+                        <button type="button" class="btn btn-mock" id="btn-load-healthy" title="Carregar dia produtivo e equilibrado">
+                            🟢 Equilibrado
+                        </button>
+                        <button type="button" class="btn btn-mock" id="btn-load-conflict" title="Carregar dia com tarefas sobrepostas">
+                            🟡 Com Conflitos
+                        </button>
+                        <button type="button" class="btn btn-mock" id="btn-load-burnout" title="Carregar dia com excesso de trabalho">
+                            🔴 Risco Estafa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ADD TASK CARD -->
+                <div class="card glass-card add-task-card">
+                    <h3>Nova Tarefa</h3>
+                    <form id="form-add-task">
+                        <div class="input-group">
+                            <label for="task-title">Título da Tarefa</label>
+                            <input type="text" id="task-title" placeholder="Ex: Reunião de TCC, Academia, Descanso" required>
+                        </div>
+                        <div class="time-inputs">
+                            <div class="input-group">
+                                <label for="task-start">Início</label>
+                                <input type="time" id="task-start" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="task-end">Fim</label>
+                                <input type="time" id="task-end" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-add-task">
+                            <span>+ Adicionar Tarefa</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Timeline, Actions, Analysis -->
+            <section class="panel panel-right" aria-labelledby="section-main-title">
+                <h2 id="section-main-title" class="sr-only">Painel de Controle e Análise</h2>
+
+                <!-- TASK LIST & TIMELINE -->
+                <div class="card glass-card timeline-card">
+                    <div class="timeline-header">
+                        <h3>Tarefas do Dia</h3>
+                        <span class="task-counter" id="task-count">0 tarefas</span>
+                    </div>
+                    
+                    <!-- Dynamic Task List (Visual Cards) -->
+                    <div class="task-list-container" id="tasks-list" role="log" aria-live="polite">
+                        <div class="empty-state" id="empty-state-msg">
+                            <p>Sua agenda está vazia. Adicione tarefas acima ou carregue um cenário de teste!</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Timeline Tracker -->
+                    <div class="visual-timeline-area">
+                        <div class="timeline-scale">
+                            <span>00:00</span>
+                            <span>06:00</span>
+                            <span>12:00</span>
+                            <span>18:00</span>
+                            <span>24:00</span>
+                        </div>
+                        <div class="timeline-bar-wrapper">
+                            <div class="timeline-track" id="timeline-track">
+                                <!-- Visual block items will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Analyze Action -->
+                    <div class="analyze-action-bar">
+                        <button type="button" class="btn btn-glow" id="btn-analyze" disabled>
+                            <span class="btn-text">Analisar Rotina com IA</span>
+                            <span class="spinner" id="analyze-spinner"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LOADING AND ERROR STATES -->
+                <div class="error-banner glass-card" id="error-banner" style="display: none;">
+                    <div class="error-icon">⚠️</div>
+                    <div class="error-content">
+                        <h4 id="error-title">Erro na Análise</h4>
+                        <p id="error-desc">Não foi possível realizar a análise no momento.</p>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC ANALYSIS RESULTS REPORT -->
+                <div class="analysis-results" id="analysis-report" style="display: none;">
+                    
+                    <!-- SUMMARY -->
+                    <div class="card glass-card summary-card">
+                        <div class="card-icon-title">
+                            <span class="icon">📊</span>
+                            <h3>Resumo de Performance</h3>
+                        </div>
+                        <p id="report-summary" class="summary-text">Resumo da análise carregando...</p>
+                    </div>
+
+                    <!-- POSITIVES & ATTENTIONS & SUGGESTIONS GRIDS -->
+                    <div class="grid-feedback">
+                        <!-- PONTOS POSITIVOS -->
+                        <div class="card glass-card feedback-card positive-card">
+                            <div class="card-icon-title text-success">
+                                <span class="icon">✓</span>
+                                <h3>Pontos Positivos</h3>
+                            </div>
+                            <ul class="feedback-list" id="report-positives">
+                                <li>Nenhum ponto carregado.</li>
+                            </ul>
+                        </div>
+
+                        <!-- PONTOS DE ATENÇÃO -->
+                        <div class="card glass-card feedback-card attention-card">
+                            <div class="card-icon-title text-warning">
+                                <span class="icon">!</span>
+                                <h3>Pontos de Atenção</h3>
+                            </div>
+                            <ul class="feedback-list" id="report-attentions">
+                                <li>Nenhum ponto carregado.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- DICAS E SUGESTÕES -->
+                    <div class="card glass-card suggestions-card">
+                        <div class="card-icon-title text-info">
+                            <span class="icon">💡</span>
+                            <h3>Recomendações Práticas</h3>
+                        </div>
+                        <ul class="feedback-list list-ordered" id="report-suggestions">
+                            <li>Nenhuma sugestão carregada.</li>
+                        </ul>
+                    </div>
+
+                    <!-- CHATGPT FRIENDLY RESPONSE -->
+                    <div class="card glass-card chatgpt-message-card">
+                        <div class="chat-header">
+                            <div class="avatar">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="12" fill="#10a37f"/>
+                                    <path d="M17.5 11.2C17.7 10.4 17.5 9.5 16.9 8.9C16.3 8.3 15.4 8.1 14.6 8.3C14.2 7.5 13.4 6.9 12.5 6.8C11.6 6.7 10.7 7.1 10.2 7.8C9.6 7.4 8.7 7.5 8.1 8.0C7.5 8.5 7.2 9.4 7.4 10.2C6.7 10.7 6.3 11.6 6.4 12.5C6.5 13.4 7.1 14.1 7.9 14.4C7.7 15.2 7.9 16.1 8.5 16.7C9.1 17.3 10 17.5 10.8 17.3C11.2 18.1 12 18.7 12.9 18.8C13.8 18.9 14.7 18.5 15.2 17.8C15.8 18.2 16.7 18.1 17.3 17.6C17.9 17.1 18.2 16.2 18 15.4C18.7 14.9 19.1 14 19 13.1C18.9 12.2 18.3 11.5 17.5 11.2Z" fill="white"/>
+                                </svg>
+                            </div>
+                            <div class="sender-info">
+                                <strong>Tempus AI</strong>
+                                <span class="assistant-label">Assistente de Produtividade</span>
+                            </div>
+                        </div>
+                        <div class="chat-bubble">
+                            <p id="report-chat-message">Análise conversacional carregando...</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script loaded at bottom -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
